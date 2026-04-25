@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Google Cloud credentials
+*service-account*.json
+client_secret*.json
+credentials.json
+token.json
+google_calendar_token.json
