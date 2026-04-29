@@ -14,6 +14,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application source
 COPY . .
 
+# Remove Python bytecode cache
+RUN find . -type d -name __pycache__ -exec rm -rf {} + || true
+RUN find . -type f -name *.pyc -delete || true
+
 # Copy entrypoint script
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh

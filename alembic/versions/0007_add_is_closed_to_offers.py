@@ -1,14 +1,14 @@
 """add is_closed to offers
 
 Revision ID: 0007_add_is_closed_to_offers
-Revises: 0006_add_candidature_and_attachment
+Revises: 0006_candidature_attach
 Create Date: 2025-01-01 00:00:00.000000
 """
 from alembic import op
 import sqlalchemy as sa
 
 revision = '0007_add_is_closed_to_offers'
-down_revision = '0006_add_candidature_and_attachment'
+down_revision = '0006_candidature_attach'
 branch_labels = None
 depends_on = None
 

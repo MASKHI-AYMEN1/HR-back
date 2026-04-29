@@ -1,7 +1,7 @@
 """drop interviews table
 
 Revision ID: 0023_drop_interviews_table
-Revises: 0022_add_interview_fields_to_evaluations
+Revises: 0022_interview_fields
 Create Date: 2026-04-02
 
 """
@@ -9,7 +9,7 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = '0023_drop_interviews_table'
-down_revision = '0022_add_interview_fields_to_evaluations'
+down_revision = '0022_interview_fields'
 branch_labels = None
 depends_on = None
 

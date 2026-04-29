@@ -1,6 +1,6 @@
 """Add candidature and attachment tables
 
-Revision ID: 0006_add_candidature_and_attachment
+Revision ID: 0006_candidature_attach
 Revises: 0005_add_soft_delete_fields
 Create Date: 2026-03-02 00:00:00.000000
 
@@ -8,7 +8,7 @@ Create Date: 2026-03-02 00:00:00.000000
 from alembic import op
 import sqlalchemy as sa
 
-revision = '0006_add_candidature_and_attachment'
+revision = '0006_candidature_attach'
 down_revision = '0005_add_soft_delete_fields'
 branch_labels = None
 depends_on = None

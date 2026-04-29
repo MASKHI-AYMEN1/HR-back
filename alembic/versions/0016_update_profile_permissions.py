@@ -1,7 +1,7 @@
 """update profile permissions
 
 Revision ID: 0016_update_profile_permissions
-Revises: 0015_update_candidature_status_enum
+Revises: 0015_candidature_status
 Create Date: 2026-03-10
 
 """
@@ -11,7 +11,7 @@ from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision = '0016_update_profile_permissions'
-down_revision = '0015_update_candidature_status_enum'
+down_revision = '0015_candidature_status'
 branch_labels = None
 depends_on = None
 

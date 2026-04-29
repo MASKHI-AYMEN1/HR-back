@@ -1,6 +1,6 @@
 """add interview fields to evaluation tables
 
-Revision ID: 0022_add_interview_fields_to_evaluations
+Revision ID: 0022_interview_fields
 Revises: 0021_add_interview_type
 Create Date: 2026-04-02
 
@@ -8,7 +8,7 @@ Create Date: 2026-04-02
 from alembic import op
 import sqlalchemy as sa
 
-revision = '0022_add_interview_fields_to_evaluations'
+revision = '0022_interview_fields'
 down_revision = '0021_add_interview_type'
 branch_labels = None
 depends_on = None

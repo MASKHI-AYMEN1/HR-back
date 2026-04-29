@@ -1,15 +1,15 @@
 """add is_closed to interview evaluations
 
-Revision ID: 0025_add_is_closed_to_interview_evaluations
-Revises: 0024_remove_interview_date_from_candidature
+Revision ID: 0025_interview_is_closed
+Revises: 0024_remove_interview_date
 Create Date: 2026-04-04
 
 """
 from alembic import op
 import sqlalchemy as sa
 
-revision = '0025_add_is_closed_to_interview_evaluations'
-down_revision = '0024_remove_interview_date_from_candidature'
+revision = '0025_interview_is_closed'
+down_revision = '0024_remove_interview_date'
 branch_labels = None
 depends_on = None
 

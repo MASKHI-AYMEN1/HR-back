@@ -1,6 +1,6 @@
 """make offer contract type list-compatible
 
-Revision ID: 0011_make_offer_contract_type_list
+Revision ID: 0011_offer_contract_list
 Revises: 0010_add_image_to_offers
 Create Date: 2026-03-08
 """
@@ -9,7 +9,7 @@ from alembic import op
 import sqlalchemy as sa
 
 
-revision = '0011_make_offer_contract_type_list'
+revision = '0011_offer_contract_list'
 down_revision = '0010_add_image_to_offers'
 branch_labels = None
 depends_on = None

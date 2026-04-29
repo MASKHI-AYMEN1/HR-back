@@ -1,7 +1,7 @@
 """Add google_event_id to interview evaluations
 
 Revision ID: 0026_add_google_event_id
-Revises: 0025_add_is_closed_to_interview_evaluations
+Revises: 0025_interview_is_closed
 Create Date: 2026-04-05 14:00:00.000000
 
 """
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision = '0026_add_google_event_id'
-down_revision = '0025_add_is_closed_to_interview_evaluations'
+down_revision = '0025_interview_is_closed'
 branch_labels = None
 depends_on = None
 

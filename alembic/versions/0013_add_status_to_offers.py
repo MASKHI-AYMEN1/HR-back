@@ -1,7 +1,7 @@
 """Add status to offers table.
 
 Revision ID: 0013_add_status_to_offers
-Revises: 0012_change_age_to_date_naissance
+Revises: 0012_age_to_date_naiss
 Create Date: 2026-03-10
 """
 
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 # revision identifiers
 revision = "0013_add_status_to_offers"
-down_revision = "0012_change_age_to_date_naissance"
+down_revision = "0012_age_to_date_naiss"
 branch_labels = None
 depends_on = None
 

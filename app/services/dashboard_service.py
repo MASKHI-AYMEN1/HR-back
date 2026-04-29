@@ -33,15 +33,24 @@ def get_kpi_stats(db: Session) -> KpiStats:
     ).count()
     accepter = db.query(Candidature).filter(
         Candidature.is_deleted == False,
-        Candidature.status == CandidatureStatusEnum.accepter
+        Candidature.status == CandidatureStatusEnum.accepte
     ).count()
     refuser = db.query(Candidature).filter(
         Candidature.is_deleted == False,
-        Candidature.status == CandidatureStatusEnum.refuser
+        Candidature.status.in_([
+            CandidatureStatusEnum.refuse,
+            CandidatureStatusEnum.refuse_evaluation_rh,
+            CandidatureStatusEnum.refuse_evaluation_technique,
+            CandidatureStatusEnum.refuse_evaluation_manager
+        ])
     ).count()
     entretien = db.query(Candidature).filter(
         Candidature.is_deleted == False,
-        Candidature.status == CandidatureStatusEnum.entretien
+        Candidature.status.in_([
+            CandidatureStatusEnum.evaluation_rh,
+            CandidatureStatusEnum.evaluation_technique,
+            CandidatureStatusEnum.evaluation_manager
+        ])
     ).count()
 
     return KpiStats(
@@ -133,10 +142,19 @@ def get_monthly_stats(db: Session, months: int = 6) -> List[MonthlyPoint]:
         monthly_stats.append(MonthlyPoint(
             month=label,
             total=base_q.count(),
-            accepter=base_q.filter(Candidature.status == CandidatureStatusEnum.accepter).count(),
-            refuser=base_q.filter(Candidature.status == CandidatureStatusEnum.refuser).count(),
+            accepter=base_q.filter(Candidature.status == CandidatureStatusEnum.accepte).count(),
+            refuser=base_q.filter(Candidature.status.in_([
+                CandidatureStatusEnum.refuse,
+                CandidatureStatusEnum.refuse_evaluation_rh,
+                CandidatureStatusEnum.refuse_evaluation_technique,
+                CandidatureStatusEnum.refuse_evaluation_manager
+            ])).count(),
             en_attente=base_q.filter(Candidature.status == CandidatureStatusEnum.en_attente).count(),
-            entretien=base_q.filter(Candidature.status == CandidatureStatusEnum.entretien).count(),
+            entretien=base_q.filter(Candidature.status.in_([
+                CandidatureStatusEnum.evaluation_rh,
+                CandidatureStatusEnum.evaluation_technique,
+                CandidatureStatusEnum.evaluation_manager
+            ])).count(),
         ))
 
     return monthly_stats

@@ -1,7 +1,7 @@
 """change age to date_naissance
 
-Revision ID: 0012_change_age_to_date_naissance
-Revises: 0011_make_offer_contract_type_list
+Revision ID: 0012_age_to_date_naiss
+Revises: 0011_offer_contract_list
 Create Date: 2026-03-09 10:00:00.000000
 
 """
@@ -10,8 +10,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '0012_change_age_to_date_naissance'
-down_revision = '0011_make_offer_contract_type_list'
+revision = '0012_age_to_date_naiss'
+down_revision = '0011_offer_contract_list'
 branch_labels = None
 depends_on = None
 
