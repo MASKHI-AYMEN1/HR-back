@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 import json
 
 from app.models.offer import Offer, OfferStatusEnum
-from app.mappers.offer_mapper import to_dto, from_create
+from app.mappers.offer_mapper import to_dto, from_create, _serialize_type_contrat
 from app.dto.offer_dto import OfferDTO
 from app import schemas
 
@@ -120,7 +120,7 @@ def update_offer(db: Session, offer_id: str, data: schemas.OfferUpdate) -> Offer
     if data.experience_domain is not None:
         db_offer.experience_domain = data.experience_domain
     if data.type_contrat is not None:
-        db_offer.type_contrat = json.dumps([str(value) for value in data.type_contrat])
+        db_offer.type_contrat = _serialize_type_contrat(data.type_contrat)
     if data.image is not None:
         db_offer.image = data.image
 

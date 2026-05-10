@@ -9,8 +9,31 @@ def _deserialize_type_contrat(raw_value):
     if raw_value is None:
         return []
 
+    def extract_enum_value(value):
+        """Extract the enum value from various formats."""
+        if not value:
+            return None
+        if isinstance(value, TypeContratEnum) or hasattr(value, 'value'):
+            return value.value
+        
+        # Handle string representations like 'TypeContrat.CDI'
+        value_str = str(value)
+        if '.' in value_str:
+            # Extract the part after the last dot (e.g., 'CDI' from 'TypeContrat.CDI')
+            enum_value = value_str.split('.')[-1]
+            # Validate it's a valid enum value
+            if enum_value in ['CDI', 'CDD', 'CIVP']:
+                return enum_value
+        
+        return value_str
+
     if isinstance(raw_value, list):
-        return [str(value) for value in raw_value if value]
+        result = []
+        for value in raw_value:
+            extracted = extract_enum_value(value)
+            if extracted:
+                result.append(extracted)
+        return result
 
     if isinstance(raw_value, TypeContratEnum):
         return [raw_value.value]
@@ -23,10 +46,16 @@ def _deserialize_type_contrat(raw_value):
             try:
                 parsed = json.loads(stripped)
                 if isinstance(parsed, list):
-                    return [str(value) for value in parsed if value]
+                    result = []
+                    for value in parsed:
+                        extracted = extract_enum_value(value)
+                        if extracted:
+                            result.append(extracted)
+                    return result
             except Exception:
                 pass
-        return [stripped]
+        extracted = extract_enum_value(stripped)
+        return [extracted] if extracted else []
 
     return [str(raw_value)]
 
