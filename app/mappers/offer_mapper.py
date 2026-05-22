@@ -64,14 +64,31 @@ def _serialize_type_contrat(values):
     if not values:
         return None
 
+    def extract_enum_value(value):
+        """Extract clean enum value from various formats."""
+        if not value:
+            return None
+        if isinstance(value, TypeContratEnum):
+            return value.value
+        if hasattr(value, 'value'):
+            return value.value
+        
+        # Handle string representations like 'TypeContrat.CDI' or 'typeContrat.CDI'
+        value_str = str(value)
+        if '.' in value_str:
+            # Extract the part after the last dot (e.g., 'CDI' from 'TypeContrat.CDI')
+            enum_value = value_str.split('.')[-1]
+            # Validate it's a valid enum value
+            if enum_value in ['CDI', 'CDD', 'CIVP']:
+                return enum_value
+        
+        return value_str
+
     normalized = []
     for value in values:
-        if isinstance(value, TypeContratEnum):
-            normalized.append(value.value)
-        elif hasattr(value, 'value'):  # Handle any enum type
-            normalized.append(value.value)
-        elif value:
-            normalized.append(str(value))
+        extracted = extract_enum_value(value)
+        if extracted:
+            normalized.append(extracted)
 
     if not normalized:
         return None
