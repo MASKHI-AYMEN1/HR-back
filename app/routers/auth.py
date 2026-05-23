@@ -64,10 +64,31 @@ def register(user: schemas.UserCreate, response: Response, db: Session = Depends
 
 
 @router.post("/login")
-def login(payload: schemas.LoginRequest, response: Response, db: Session = Depends(get_db)):
+def login(request: Request, payload: schemas.LoginRequest, response: Response, db: Session = Depends(get_db)):
     if not payload.email and not payload.login:
         raise HTTPException(status_code=400, detail="Either email or login is required")
-    
+
+    # Always clear any stale cookies the browser may have sent, regardless of
+    # whether they are valid.  This guarantees a clean session on every login.
+    response.delete_cookie("access_token",  httponly=True, samesite="lax")
+    response.delete_cookie("refresh_token", httponly=True, samesite="lax")
+
+    # If a (possibly stale) refresh token arrived, invalidate it in the DB so
+    # the old session can never be reused after a fresh login.
+    old_refresh = request.cookies.get("refresh_token")
+    if old_refresh:
+        try:
+            old_payload = verify_token(old_refresh)
+            old_user_id = old_payload.get("sub")
+            if old_user_id:
+                old_user = db.query(User).filter(User.id == old_user_id).first()
+                if old_user and old_user.refresh_token == old_refresh:
+                    old_user.refresh_token = None
+                    old_user.refresh_token_expires = None
+                    db.commit()
+        except Exception:
+            pass  # expired / invalid token – nothing to invalidate
+
     user = authenticate_user(
         db, 
         email=payload.email, 

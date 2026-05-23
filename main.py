@@ -16,10 +16,15 @@ app = FastAPI(title="HR Management Backend")
 Base.metadata.create_all(bind=engine)
 
 # CORS configuration
+# NOTE: You cannot combine allow_credentials=True with a wildcard origin ("*").
+# Browsers will refuse to store cookies on responses with
+# 'Access-Control-Allow-Origin: *' + 'Access-Control-Allow-Credentials: true'.
+# List every explicit frontend origin here instead.
 origins = [
     "http://localhost",
     "http://localhost:3000",
-    "*",
+    "http://127.0.0.1:3000",
+    "http://frontend:3000",
 ]
 
 app.add_middleware(
