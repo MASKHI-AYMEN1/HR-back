@@ -10,6 +10,7 @@ import os
 import re
 import json
 import io
+import logging
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 
@@ -23,9 +24,19 @@ from app.mappers.candidature_mapper import candidature_to_dto, attachment_to_dto
 from app.dto.candidature_dto import CandidatureDTO, AttachmentDTO
 from app import schemas
 from app.utils.cv_parser import parse_cv
-from app.utils.email_service import send_decision_email, send_application_confirmation_email
+from app.utils.email_service import (
+    send_decision_email, 
+    send_application_confirmation_email,
+    send_evaluation_rh_email,
+    send_evaluation_technique_email,
+    send_evaluation_manager_email,
+    send_hired_email,
+    send_rejection_email
+)
 from app.services.candidature_state_machine import CandidatureStateMachine
 
+
+logger = logging.getLogger(__name__)
 
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -403,15 +414,28 @@ def update_candidature_status(
 
     if send_email and db_cand.email:
         try:
-            send_decision_email(
-                to_email=db_cand.email,
-                candidate_name=f"{db_cand.first_name} {db_cand.last_name}",
-                offer_title=db_cand.offer.title if db_cand.offer else "Position",
-                decision=status,
-                interview_date=None,
-            )
+            # Récupérer l'offre associée
+            offer = db.query(Offer).filter(Offer.id == db_cand.offer_id).first()
+            offer_title = offer.title if offer else "ce poste"
+            candidate_name = f"{db_cand.first_name} {db_cand.last_name}"
+            
+            # Envoyer l'email approprié selon le statut
+            if status in ["accepter", "accepte"]:
+                send_decision_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    status="accepte",
+                    interview_date=None,
+                )
+            elif status in ["refuser", "refuse"]:
+                send_rejection_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title,
+                    phase="generale"
+                )
         except Exception as e:
-            print(f"Failed to send email: {e}")
+            logger.error(f"Failed to send email: {e}")
 
     return candidature_to_dto(db_cand)
 
@@ -500,15 +524,57 @@ def transition_candidature_status(
     # Envoyer un email si demandé
     if send_email and db_cand.email:
         try:
-            send_decision_email(
-                to_email=db_cand.email,
-                candidate_name=f"{db_cand.first_name} {db_cand.last_name}",
-                offer_title=db_cand.offer.title if db_cand.offer else "Position",
-                decision=next_status.value,
-                interview_date=None,
-            )
+            # Récupérer l'offre associée
+            offer = db.query(Offer).filter(Offer.id == db_cand.offer_id).first()
+            offer_title = offer.title if offer else "ce poste"
+            candidate_name = f"{db_cand.first_name} {db_cand.last_name}"
+            
+            # Envoyer l'email approprié selon le nouveau statut
+            if next_status == CandidatureStatusEnum.evaluation_rh and action == "accepter":
+                send_evaluation_rh_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title,
+                    interview_date=interview_date
+                )
+            elif next_status == CandidatureStatusEnum.evaluation_technique and action == "accepter":
+                send_evaluation_technique_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title,
+                    interview_date=interview_date
+                )
+            elif next_status == CandidatureStatusEnum.evaluation_manager and action == "accepter":
+                send_evaluation_manager_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title,
+                    interview_date=interview_date
+                )
+            elif next_status == CandidatureStatusEnum.embauche:
+                send_hired_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title
+                )
+            elif action == "refuser":
+                # Déterminer la phase de refus
+                phase = "generale"
+                if current_status == CandidatureStatusEnum.evaluation_rh:
+                    phase = "rh"
+                elif current_status == CandidatureStatusEnum.evaluation_technique:
+                    phase = "technique"
+                elif current_status == CandidatureStatusEnum.evaluation_manager:
+                    phase = "manager"
+                
+                send_rejection_email(
+                    to=db_cand.email,
+                    candidate_name=candidate_name,
+                    offer_title=offer_title,
+                    phase=phase
+                )
         except Exception as e:
-            print(f"Failed to send email: {e}")
+            logger.error(f"Failed to send email: {e}")
 
     return candidature_to_dto(db_cand)
 
