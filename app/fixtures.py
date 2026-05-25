@@ -128,7 +128,7 @@ def create_default_users(db: Session):
         {
             "first_name": "Admin",
             "last_name": "Système",
-            "email": "admin@hrmanagement.com",
+            "email": "admin@ecohire.com",
             "login": "admin",
             "password": "Admin@123",
             "roles": "Admin",
@@ -137,7 +137,7 @@ def create_default_users(db: Session):
         {
             "first_name": "Marie",
             "last_name": "Dupont",
-            "email": "marie.dupont@hrmanagement.com",
+            "email": "marie.dupont@ecohire.com",
             "login": "mdupont",
             "password": "RH@123",
             "roles": "RH Manager",
@@ -146,7 +146,7 @@ def create_default_users(db: Session):
         {
             "first_name": "Jean",
             "last_name": "Martin",
-            "email": "jean.martin@hrmanagement.com",
+            "email": "jean.martin@ecohire.com",
             "login": "jmartin",
             "password": "Recruteur@123",
             "roles": "Recruteur",
