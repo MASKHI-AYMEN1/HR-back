@@ -156,37 +156,25 @@ def send_evaluation_rh_email(
         logger.warning("SMTP credentials not configured – skipping email.")
         return False
 
-    subject = "Invitation à l'entretien RH"
+    subject = "Convocation à un entretien"
     
     interview_info = ""
     if interview_date:
-        formatted = interview_date.strftime("%d/%m/%Y à %H:%M")
-        interview_info = f"""
-        <p>Votre entretien RH est programmé le <strong>{formatted}</strong>.</p>
-        <p>Un membre de notre équipe RH vous contactera pour confirmer les détails et les modalités de l'entretien.</p>
-        """
+        formatted_date = interview_date.strftime("%d/%m/%Y")
+        formatted_time = interview_date.strftime("%H:%M")
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
     else:
-        interview_info = """
-        <p>Un membre de notre équipe RH vous contactera prochainement pour convenir d'un rendez-vous.</p>
-        """
+        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
         <p>Bonjour <strong>{candidate_name}</strong>,</p>
-        <p>Nous sommes heureux de vous informer que votre candidature pour le poste de 
-        <strong>{offer_title}</strong> a retenu notre attention.</p>
-        <p>Nous souhaitons vous rencontrer pour un <strong style="color:#16a34a;">entretien RH</strong> 
-        afin de mieux connaître votre parcours, vos motivations et discuter des conditions du poste.</p>
-        {interview_info}
-        <p><strong>Objectifs de l'entretien :</strong></p>
-        <ul>
-            <li>Présentation de l'entreprise et du poste</li>
-            <li>Discussion sur votre parcours professionnel</li>
-            <li>Évaluation de vos motivations et disponibilités</li>
-            <li>Conditions de travail et rémunération</li>
-        </ul>
-        <p>Nous vous remercions de votre intérêt et attendons avec impatience notre échange.</p>
-        <p>Cordialement,<br><strong>L'équipe RH</strong></p>
+        <p>Suite à l'étude de votre candidature, nous avons le plaisir de vous informer que votre profil 
+        a été retenu pour le poste de <strong>{offer_title}</strong> au sein de SOSTEM.</p>
+        <p>Nous vous invitons à un entretien {interview_info}.</p>
+        <p>Merci de bien vouloir confirmer votre présence en répondant à ce mail.</p>
+        <p>Nous restons à votre disposition pour toute information complémentaire.</p>
+        <p>Cordialement,</p>
     </body></html>
     """
 
@@ -223,42 +211,25 @@ def send_evaluation_technique_email(
         logger.warning("SMTP credentials not configured – skipping email.")
         return False
 
-    subject = "Invitation à l'entretien technique"
+    subject = "Convocation à un entretien"
     
     interview_info = ""
     if interview_date:
-        formatted = interview_date.strftime("%d/%m/%Y à %H:%M")
-        interview_info = f"""
-        <p>Votre entretien technique est programmé le <strong>{formatted}</strong>.</p>
-        <p>Vous recevrez prochainement un lien de visioconférence ou l'adresse de notre bureau.</p>
-        """
+        formatted_date = interview_date.strftime("%d/%m/%Y")
+        formatted_time = interview_date.strftime("%H:%M")
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
     else:
-        interview_info = """
-        <p>Notre équipe technique vous contactera prochainement pour fixer une date d'entretien.</p>
-        """
+        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
         <p>Bonjour <strong>{candidate_name}</strong>,</p>
-        <p>Félicitations ! Suite à votre entretien RH, nous souhaitons poursuivre le processus de recrutement 
-        pour le poste de <strong>{offer_title}</strong>.</p>
-        <p>La prochaine étape est un <strong style="color:#2563eb;">entretien technique</strong> avec notre équipe.</p>
-        {interview_info}
-        <p><strong>Objectifs de l'entretien :</strong></p>
-        <ul>
-            <li>Évaluation de vos compétences techniques</li>
-            <li>Discussion sur vos expériences professionnelles</li>
-            <li>Exercices pratiques ou études de cas (si applicable)</li>
-            <li>Questions techniques liées au poste</li>
-        </ul>
-        <p><strong>Conseils de préparation :</strong></p>
-        <ul>
-            <li>Révisez les compétences mentionnées dans l'offre d'emploi</li>
-            <li>Préparez des exemples concrets de vos réalisations</li>
-            <li>Soyez prêt à expliquer votre approche de résolution de problèmes</li>
-        </ul>
-        <p>Nous vous souhaitons bonne chance pour cette prochaine étape !</p>
-        <p>Cordialement,<br><strong>L'équipe recrutement</strong></p>
+        <p>Suite à l'étude de votre candidature, nous avons le plaisir de vous informer que votre profil 
+        a été retenu pour le poste de <strong>{offer_title}</strong> au sein de SOSTEM.</p>
+        <p>Nous vous invitons à un entretien {interview_info}.</p>
+        <p>Merci de bien vouloir confirmer votre présence en répondant à ce mail.</p>
+        <p>Nous restons à votre disposition pour toute information complémentaire.</p>
+        <p>Cordialement,</p>
     </body></html>
     """
 
@@ -295,43 +266,25 @@ def send_evaluation_manager_email(
         logger.warning("SMTP credentials not configured – skipping email.")
         return False
 
-    subject = "Invitation à l'entretien avec le manager"
+    subject = "Convocation à un entretien"
     
     interview_info = ""
     if interview_date:
-        formatted = interview_date.strftime("%d/%m/%Y à %H:%M")
-        interview_info = f"""
-        <p>Votre entretien avec le manager est programmé le <strong>{formatted}</strong>.</p>
-        <p>Vous recevrez les détails de connexion ou l'adresse du lieu de rendez-vous.</p>
-        """
+        formatted_date = interview_date.strftime("%d/%m/%Y")
+        formatted_time = interview_date.strftime("%H:%M")
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
     else:
-        interview_info = """
-        <p>Le manager vous contactera prochainement pour fixer une date d'entretien.</p>
-        """
+        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
         <p>Bonjour <strong>{candidate_name}</strong>,</p>
-        <p>Excellente nouvelle ! Vous avez franchi avec succès les étapes précédentes du processus de recrutement 
-        pour le poste de <strong>{offer_title}</strong>.</p>
-        <p>La dernière étape consiste en un <strong style="color:#7c3aed;">entretien avec le manager</strong> 
-        qui sera votre futur responsable.</p>
-        {interview_info}
-        <p><strong>Objectifs de l'entretien :</strong></p>
-        <ul>
-            <li>Présentation détaillée de l'équipe et des projets</li>
-            <li>Discussion sur votre intégration et vos missions</li>
-            <li>Évaluation de l'adéquation culturelle (fit culturel)</li>
-            <li>Vos questions sur le poste et l'environnement de travail</li>
-        </ul>
-        <p><strong>Points à préparer :</strong></p>
-        <ul>
-            <li>Vos questions sur le rôle et les responsabilités</li>
-            <li>Votre vision et vos objectifs pour les premiers mois</li>
-            <li>Vos attentes concernant le management et la collaboration</li>
-        </ul>
-        <p>C'est la dernière étape avant une éventuelle proposition ! Bonne chance !</p>
-        <p>Cordialement,<br><strong>L'équipe recrutement</strong></p>
+        <p>Suite à l'étude de votre candidature, nous avons le plaisir de vous informer que votre profil 
+        a été retenu pour le poste de <strong>{offer_title}</strong> au sein de SOSTEM.</p>
+        <p>Nous vous invitons à un entretien {interview_info}.</p>
+        <p>Merci de bien vouloir confirmer votre présence en répondant à ce mail.</p>
+        <p>Nous restons à votre disposition pour toute information complémentaire.</p>
+        <p>Cordialement,</p>
     </body></html>
     """
 
@@ -422,52 +375,19 @@ def send_rejection_email(
         logger.warning("SMTP credentials not configured – skipping email.")
         return False
 
-    subject = "Suivi de votre candidature"
-    
-    # Messages personnalisés selon la phase
-    phase_messages = {
-        "generale": "Après examen attentif de votre candidature,",
-        "rh": "Suite à notre entretien RH,",
-        "technique": "Suite à l'entretien technique,",
-        "manager": "Suite à l'entretien avec le manager,"
-    }
-    
-    phase_feedback = {
-        "generale": """
-        <p>Bien que votre profil présente des qualités intéressantes, nous avons reçu un grand nombre 
-        de candidatures et devons faire des choix difficiles.</p>
-        """,
-        "rh": """
-        <p>Bien que votre profil soit intéressant, nous avons décidé de poursuivre avec d'autres 
-        candidats dont le profil correspond davantage à nos besoins actuels.</p>
-        """,
-        "technique": """
-        <p>Après évaluation de vos compétences techniques et échange avec notre équipe, nous avons 
-        décidé de poursuivre avec d'autres candidats.</p>
-        """,
-        "manager": """
-        <p>Après notre dernier entretien, nous avons décidé de poursuivre avec un autre candidat 
-        dont le profil correspond mieux à notre structure actuelle.</p>
-        """
-    }
-
-    phase_msg = phase_messages.get(phase, phase_messages["generale"])
-    feedback = phase_feedback.get(phase, phase_feedback["generale"])
+    subject = "Suite à votre candidature"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color:#222; line-height:1.6;">
         <p>Bonjour <strong>{candidate_name}</strong>,</p>
-        <p>Nous vous remercions sincèrement pour le temps que vous avez consacré au processus de recrutement 
-        pour le poste de <strong>{offer_title}</strong>.</p>
-        <p>{phase_msg} nous avons le regret de vous informer que votre candidature 
-        n'a pas été <strong style="color:#dc2626;">retenue</strong> pour ce poste.</p>
-        {feedback}
-        <p>Cette décision ne remet pas en cause vos compétences ou votre expérience. 
-        Le choix final repose sur de nombreux critères spécifiques à notre contexte actuel.</p>
-        <p>Nous vous encourageons à postuler à nouveau pour d'autres opportunités qui pourraient 
-        mieux correspondre à votre profil.</p>
-        <p>Nous vous souhaitons plein succès dans vos recherches et votre parcours professionnel.</p>
-        <p>Cordialement,<br><strong>L'équipe RH</strong></p>
+        <p>Nous vous remercions pour l'intérêt que vous avez porté à SOSTEM ainsi que pour le temps 
+        consacré à votre candidature pour le poste de <strong>{offer_title}</strong>.</p>
+        <p>Après étude attentive de votre profil, nous regrettons de vous informer que votre candidature 
+        n'a pas été retenue pour cette opportunité.</p>
+        <p>Nous conserverons néanmoins votre dossier dans notre base de données et ne manquerons pas 
+        de vous recontacter si une opportunité correspondant à votre profil se présente.</p>
+        <p>Nous vous souhaitons une bonne continuation et beaucoup de succès dans vos projets professionnels.</p>
+        <p>Cordialement,</p>
     </body></html>
     """
 
