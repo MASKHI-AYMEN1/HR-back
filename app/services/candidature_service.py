@@ -551,13 +551,13 @@ def transition_candidature_status(
                     offer_title=offer_title,
                     interview_date=interview_date
                 )
-            elif next_status == CandidatureStatusEnum.embauche:
+            elif next_status == CandidatureStatusEnum.accepte:
                 send_hired_email(
                     to=db_cand.email,
                     candidate_name=candidate_name,
                     offer_title=offer_title
                 )
-            elif action == "refuser":
+            elif action == "refuser" or next_status == CandidatureStatusEnum.refuse:
                 # Déterminer la phase de refus
                 phase = "generale"
                 if current_status == CandidatureStatusEnum.evaluation_rh:
@@ -574,7 +574,9 @@ def transition_candidature_status(
                     phase=phase
                 )
         except Exception as e:
+            import traceback
             logger.error(f"Failed to send email: {e}")
+            logger.error(f"Full traceback: {traceback.format_exc()}")
 
     return candidature_to_dto(db_cand)
 

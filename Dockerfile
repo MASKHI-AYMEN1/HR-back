@@ -18,9 +18,9 @@ COPY . .
 RUN find . -type d -name __pycache__ -exec rm -rf {} + || true
 RUN find . -type f -name *.pyc -delete || true
 
-# Copy entrypoint script
+# Copy entrypoint script and ensure Unix line endings
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 EXPOSE 8000
 

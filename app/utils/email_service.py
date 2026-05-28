@@ -162,9 +162,9 @@ def send_evaluation_rh_email(
     if interview_date:
         formatted_date = interview_date.strftime("%d/%m/%Y")
         formatted_time = interview_date.strftime("%H:%M")
-        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, au site concerné"
     else:
-        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
+        interview_info = "[date] à [heure], au site concerné"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
@@ -217,9 +217,9 @@ def send_evaluation_technique_email(
     if interview_date:
         formatted_date = interview_date.strftime("%d/%m/%Y")
         formatted_time = interview_date.strftime("%H:%M")
-        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, au site concerné"
     else:
-        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
+        interview_info = "[date] à [heure], au site concerné"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
@@ -272,9 +272,9 @@ def send_evaluation_manager_email(
     if interview_date:
         formatted_date = interview_date.strftime("%d/%m/%Y")
         formatted_time = interview_date.strftime("%H:%M")
-        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, à [lieu / lien de visioconférence]"
+        interview_info = f"le <strong>{formatted_date}</strong> à <strong>{formatted_time}</strong>, au site concerné"
     else:
-        interview_info = "[date] à [heure], à [lieu / lien de visioconférence]"
+        interview_info = "[date] à [heure], au site concerné"
 
     body = f"""
     <html><body style="font-family: Arial, sans-serif; color: #222; line-height:1.6;">
